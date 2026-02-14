@@ -2,25 +2,25 @@
 package neetcode
 
 type DynamicArray struct {
-	Capacity int
-	Size     int
-	Array    []int
+	capacity int
+	size     int
+	array    []int
 }
 
 func NewDynamicArray(capacity int) *DynamicArray {
 	return &DynamicArray{
-		Capacity: capacity,
-		Array:    make([]int, capacity),
-		Size:     0,
+		capacity: capacity,
+		size:     0,
+		array:    make([]int, capacity),
 	}
 }
 
 func (da *DynamicArray) Get(i int) int {
-	return da.Array[i]
+	return da.array[i]
 }
 
 func (da *DynamicArray) Set(i int, n int) {
-	da.Array[i] = n
+	da.array[i] = n
 }
 
 func (da *DynamicArray) Pushback(n int) {
@@ -28,34 +28,30 @@ func (da *DynamicArray) Pushback(n int) {
 		da.resize()
 	}
 
-	pushed := da.Array[n]
-	for i := n; i < da.GetSize(); i++ {
-		da.Set(i, da.Get(i+1))
-	}
-	da.Set(pushed, da.GetSize())
+	da.array[da.size] = n
+	da.size++
 }
 
 func (da *DynamicArray) Popback() int {
-	last := da.Array[da.Size]
-	da.Set(last, 0)
-	da.Size--
-	return last
+	da.size--
+	return da.array[da.size]
 }
 
 func (da *DynamicArray) resize() {
-	new := make([]int, da.Capacity*2)
+	da.capacity = da.capacity * 2
+	new := make([]int, da.capacity)
 
 	for i := 0; i < da.GetSize(); i++ {
-		new[i] = da.Array[i]
+		new[i] = da.array[i]
 	}
 
-	da.Array = new
+	da.array = new
 }
 
 func (da *DynamicArray) GetSize() int {
-	return da.Size
+	return da.size
 }
 
 func (da *DynamicArray) GetCapacity() int {
-	return da.Capacity
+	return da.capacity
 }

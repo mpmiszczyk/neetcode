@@ -1,8 +1,6 @@
 // Package neetcode contains solutions to the NeetCodeg
 package neetcode
 
-import "fmt"
-
 const fragmentSize = 8
 
 type DynamicArray struct {
@@ -21,7 +19,7 @@ func NewDynamicArray(capacity int) *DynamicArray {
 		arrays:   make([][]int, fragments),
 	}
 
-	for i := 0; i < fragments; i++ {
+	for i := range fragments {
 		da.arrays[i] = make([]int, fragmentSize)
 	}
 
@@ -72,10 +70,7 @@ func (da *DynamicArray) resize() {
 
 	oldFragmentsCount := len(da.arrays)
 
-	fmt.Println(">>> resizing() ", "newFragmentsCount: ", newFragmentsCount, "oldFragmentsCount: ", oldFragmentsCount)
-	fmt.Println("... resizing() ", "da.capacity: ", da.capacity, "da.size: ", da.size)
-
-	for i := 0; i < oldFragmentsCount; i++ {
+	for i := range oldFragmentsCount {
 		newArrays[i] = da.arrays[i]
 	}
 

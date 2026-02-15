@@ -10,9 +10,8 @@ func getConcatenation(nums []int) []int {
 
 	twice := make([]int, 2*oldSize)
 
-	for i := range 2 * oldSize {
-		twice[i] = nums[i%oldSize]
-	}
+	copy(twice[:oldSize], nums)
+	copy(twice[oldSize:], nums)
 
 	return twice
 }

@@ -1,18 +1,18 @@
+// Package neetcode
 package neetcode
 
-import (
-	"fmt"
-	"slices"
-)
+type Present struct{}
 
 func hasDuplicate(nums []int) bool {
-	slices.Sort(nums)
+	seen := make(map[int]Present)
+	var alreadySeen bool
 
-	fmt.Println(nums)
-
-	for i := range len(nums) - 1 {
-		if nums[i] == nums[i+1] {
+	for _, n := range nums {
+		_, alreadySeen = seen[n]
+		if alreadySeen {
 			return true
+		} else {
+			seen[n] = Present{}
 		}
 	}
 

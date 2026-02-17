@@ -12,12 +12,19 @@ import "fmt"
 // Return the answer with the smaller index first.
 
 func twoSum(nums []int, target int) []int {
-	limitFirst := len(nums) - 1
+	indexes := make(map[int][]int, len(nums))
 
-	for i, first := range nums[:limitFirst] {
-		for j, second := range nums[i+1:] {
-			if first+second == target {
-				return []int{i, i + j + 1}
+	for i, num := range nums {
+		indexes[num] = append(indexes[num], i)
+	}
+
+	fmt.Println("indexes", indexes)
+
+	for i, first := range nums {
+		lookingFor := target - first
+		for _, j := range indexes[lookingFor] {
+			if j > i {
+				return []int{i, j}
 			}
 		}
 	}

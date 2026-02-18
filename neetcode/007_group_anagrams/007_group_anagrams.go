@@ -1,41 +1,33 @@
 // Package neetcode
 package neetcode
 
-import (
-	"maps"
-)
+const caracters = 26
 
-type letterCounts map[rune]int
+type letterCounts [caracters]int
 
 func groupAnagrams(words []string) [][]string {
-	firstWord := words[0]
+	sameCounts := map[letterCounts][]string{}
 
-	counts := []letterCounts{countLetters(firstWord)}
-	grouppedWords := [][]string{{firstWord}}
-
-	for _, word := range words[1:] {
+	for _, word := range words {
 		count := countLetters(word)
 
-		for w, words := range grouppedWords {
-			if maps.Equal(count, counts[w]) {
-				grouppedWords[w] = append(words, word)
-				break
-			} else if w == len(grouppedWords)-1 {
-				// did not match with the last words group
-				// create a new group, just with this word
-				counts = append(counts, count)
-				grouppedWords = append(grouppedWords, []string{word})
-			}
-		}
+		sameCounts[count] = append(sameCounts[count], word)
 	}
 
-	return grouppedWords
+	listOfWords := [][]string{}
+
+	for _, words := range sameCounts {
+		listOfWords = append(listOfWords, words)
+	}
+
+	return listOfWords
 }
 
 func countLetters(word string) letterCounts {
 	count := letterCounts{}
 	for _, letter := range word {
-		count[letter] = count[letter] + 1
+		letterIndex := letter - 'a'
+		count[letterIndex]++
 	}
 
 	return count

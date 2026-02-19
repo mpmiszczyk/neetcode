@@ -13,28 +13,38 @@ You may return the output in any order.
 */
 
 func topKFrequent(nums []int, k int) []int {
+	topFrequency := 0
 	frequencies := map[int]int{}
 
 	for _, n := range nums {
 		frequencies[n] = frequencies[n] + 1
+		if frequencies[n] > topFrequency {
+			topFrequency = frequencies[n]
+		}
 	}
 
 	fmt.Println("frequencies", frequencies)
 
-	topNumbers := make([]int, k)
-	topCounts := make([]int, k)
+	frequencyIndex := make([][]int, topFrequency+1)
 
 	for number, count := range frequencies {
-		for i := range k {
-			if count > topCounts[i] {
-				topNumbers = insert(topNumbers, number, i)
-				topCounts = insert(topCounts, count, i)
-				break
-			}
+		fmt.Println("number", number, "count", count, "frequencyIndex", frequencyIndex)
+		frequencyIndex[count] = append(frequencyIndex[count], number)
+	}
+
+	topNumbers := []int{}
+
+	for i := len(frequencyIndex) - 1; i >= 0; i-- {
+		if len(frequencyIndex[i]) != 0 {
+			topNumbers = append(topNumbers, frequencyIndex[i]...)
+		}
+
+		if len(topNumbers) >= k {
+			break
 		}
 	}
 
-	return topNumbers
+	return topNumbers[:k]
 }
 
 func insert(slice []int, value int, index int) []int {

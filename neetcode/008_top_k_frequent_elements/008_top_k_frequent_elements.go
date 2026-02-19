@@ -27,16 +27,16 @@ func topKFrequent(nums []int, k int) []int {
 	for number, count := range frequencies {
 		for i := range k {
 			if count > topCounts[i] {
-				if i < k-1 {
-					topNumbers[i+1] = topNumbers[i]
-					topCounts[i+1] = topCounts[i]
-				}
-				topNumbers[i] = number
-				topCounts[i] = count
+				topNumbers = insert(topNumbers, number, i)
+				topCounts = insert(topCounts, count, i)
 				break
 			}
 		}
 	}
 
 	return topNumbers
+}
+
+func insert(slice []int, value int, index int) []int {
+	return append(slice[:index], append([]int{value}, slice[index:(len(slice)-1)]...)...)
 }
